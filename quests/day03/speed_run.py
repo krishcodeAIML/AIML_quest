@@ -37,7 +37,7 @@ async def fetch_all_limited(urls: list[str], limit: int = 3) -> list[tuple[str, 
 
     async def fetch_lim(url):
         async with semaphore:
-            html = await fetch_one(url)
+            html = await fake_web.fetch(url)
             return url,len(html)
         
     coros = [fetch_lim(url) for url in urls]
