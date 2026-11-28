@@ -63,7 +63,7 @@ async def fetch_all_safe(urls: list[str], timeout: float = 0.5) -> list[tuple[st
 
     for url,res in zip(url,result):
         if isinstance(res,asyncio.TimeoutError):
-            outcome.append((url,res))
+            outcome.append((url,None))
         elif isinstance(res, asyncio.BaseException):
             raise res
         else:
